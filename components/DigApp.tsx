@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import type { DigResult } from "@/lib/dig"
 import ResultPanel, { type Enrichment } from "./ResultPanel"
 import SearchBox, { type Pick } from "./SearchBox"
+import TunnelTwins from "./TunnelTwins"
 
 /** Places that give a good answer, for people who can't think of one. */
 const PRESETS: (Pick & { emoji: string })[] = [
@@ -13,8 +14,6 @@ const PRESETS: (Pick & { emoji: string })[] = [
   { label: "Madrid", lat: 40.4168, lon: -3.7038, emoji: "🇪🇸" },
   { label: "Waikiki", lat: 21.2793, lon: -157.8292, emoji: "🌺" },
   { label: "Shanghai", lat: 31.2304, lon: 121.4737, emoji: "🏙️" },
-  { label: "Bali", lat: -8.4095, lon: 115.1889, emoji: "🌴" },
-  { label: "Cape Town", lat: -33.9249, lon: 18.4241, emoji: "🏔️" },
 ]
 
 type Props = {
@@ -96,38 +95,34 @@ export default function DigApp({ initialResult, initialQuery, siteUrl }: Props) 
 
   return (
     <>
-      <section className="bg-above px-4 pb-20 pt-10 sm:pt-16">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className="rounded-full bg-white/60 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.18em] text-ink/70">
-            The question every kid asks on the beach
-          </p>
-          <h1 className="mt-5 max-w-2xl text-balance text-[2.6rem] font-black leading-[1.04] text-ink sm:text-6xl">
+      <section className="px-4 pb-14 pt-12 sm:pt-20">
+        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <h1 className="max-w-xl text-balance text-4xl font-black leading-[1.05] sm:text-5xl">
             If you dug straight down, where would you come out?
           </h1>
-          <p className="mt-5 max-w-xl text-pretty text-lg text-ink/70 sm:text-xl">
-            Not Australia. Probably not anywhere. Put in a beach, a town, your back garden —
-            we&rsquo;ll show you the exact spot on the other side of the world.
+          <p className="mt-4 max-w-lg text-pretty text-lg text-muted">
+            Not Australia. Probably not anywhere. Pick a spot and see the exact place on the
+            other side of the world.
           </p>
 
-          <div className="mt-8 flex w-full flex-col items-center">
+          <div className="mt-7 flex w-full flex-col items-center">
             <SearchBox onPick={dig} busy={busy} defaultValue={initialQuery} />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-sm font-semibold text-ink/50">Or try:</span>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {PRESETS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
                 onClick={() => dig(preset)}
-                className="rounded-full bg-white/70 px-4 py-2 text-sm font-semibold text-ink/80 shadow-sm transition hover:bg-white hover:shadow active:scale-[0.98]"
+                className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition hover:border-flame hover:text-flame active:scale-[0.98]"
               >
                 <span aria-hidden>{preset.emoji}</span> {preset.label}
               </button>
             ))}
           </div>
 
-          {error && <p className="mt-6 font-semibold text-red-800">{error}</p>}
+          {error && <p className="mt-5 font-semibold text-red-700">{error}</p>}
         </div>
       </section>
 
@@ -138,24 +133,24 @@ export default function DigApp({ initialResult, initialQuery, siteUrl }: Props) 
           <EmptyState />
         )}
       </div>
+
+      <TunnelTwins onPick={dig} />
     </>
   )
 }
 
 function EmptyState() {
   return (
-    <section className="bg-below px-4 py-20">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="animate-bob text-6xl" aria-hidden>
+    <section className="px-4 pb-16">
+      <div className="mx-auto max-w-xl rounded-3xl border border-line bg-surface p-8 text-center">
+        <p className="text-5xl" aria-hidden>
           🕳️
         </p>
-        <h2 className="mt-6 text-3xl font-black text-white sm:text-4xl">
-          Nobody comes out in Australia
-        </h2>
-        <p className="mt-4 text-pretty text-lg leading-relaxed text-white/65">
+        <h2 className="mt-4 text-2xl font-black">Nobody comes out in Australia</h2>
+        <p className="mt-3 text-pretty leading-relaxed text-muted">
           Unless you started in the middle of the Atlantic. Britain comes out in the South
           Pacific, hundreds of miles from anywhere. Most of the United States comes up in the
-          Indian Ocean. Type somewhere in and find out where your hole really goes.
+          Indian Ocean.
         </p>
       </div>
     </section>

@@ -151,13 +151,13 @@ export default function SearchBox({ onPick, busy = false, defaultValue = "" }: P
             role="combobox"
             autoComplete="off"
             enterKeyHint="search"
-            className="w-full rounded-2xl border-2 border-white/70 bg-white/95 px-5 py-4 text-lg text-ink shadow-lg shadow-sky-900/10 outline-none placeholder:text-ink/40 focus:border-orange-400"
+            className="w-full rounded-2xl border border-line bg-surface px-5 py-4 text-lg outline-none placeholder:text-muted/60 focus:border-flame"
           />
           {open && suggestions.length > 0 && (
             <ul
               id={listId}
               role="listbox"
-              className="absolute z-30 mt-2 w-full overflow-hidden rounded-2xl border border-black/5 bg-white shadow-2xl"
+              className="absolute z-30 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-xl"
             >
               {suggestions.map((suggestion, index) => (
                 <li key={`${suggestion.lat},${suggestion.lon},${suggestion.name}`} role="option" aria-selected={index === highlighted}>
@@ -166,12 +166,12 @@ export default function SearchBox({ onPick, busy = false, defaultValue = "" }: P
                     onMouseEnter={() => setHighlighted(index)}
                     onClick={() => choose(suggestion)}
                     className={`flex w-full flex-col items-start gap-0.5 px-5 py-3 text-left ${
-                      index === highlighted ? "bg-orange-50" : "bg-white"
+                      index === highlighted ? "bg-flame-soft" : "bg-surface"
                     }`}
                   >
-                    <span className="font-semibold text-ink">{suggestion.name}</span>
+                    <span className="font-semibold">{suggestion.name}</span>
                     {suggestion.detail && (
-                      <span className="line-clamp-1 text-sm text-ink/55">{suggestion.detail}</span>
+                      <span className="line-clamp-1 text-sm text-muted">{suggestion.detail}</span>
                     )}
                   </button>
                 </li>
@@ -183,7 +183,7 @@ export default function SearchBox({ onPick, busy = false, defaultValue = "" }: P
         <button
           type="submit"
           disabled={busy}
-          className="rounded-2xl bg-orange-600 px-7 py-4 text-lg font-extrabold text-white shadow-lg shadow-orange-900/20 transition hover:bg-orange-500 active:scale-[0.98] disabled:opacity-60"
+          className="rounded-2xl bg-flame px-7 py-4 text-lg font-extrabold text-white transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
         >
           {busy ? "Digging…" : "Dig!"}
         </button>
@@ -194,7 +194,7 @@ export default function SearchBox({ onPick, busy = false, defaultValue = "" }: P
           type="button"
           onClick={useMyLocation}
           disabled={locating}
-          className="rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-ink/80 shadow-sm transition hover:bg-white disabled:opacity-60"
+          className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold transition hover:border-flame hover:text-flame disabled:opacity-60"
         >
           {locating ? "Finding you…" : "📍 Dig from where I am"}
         </button>

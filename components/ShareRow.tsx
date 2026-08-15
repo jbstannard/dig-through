@@ -39,14 +39,14 @@ export default function ShareRow({ text, url }: { text: string; url: string }) {
       <button
         type="button"
         onClick={share}
-        className="rounded-full bg-orange-600 px-6 py-3 text-base font-extrabold text-white shadow-lg shadow-orange-900/30 transition hover:bg-orange-500 active:scale-[0.98]"
+        className="rounded-full bg-flame px-6 py-3 text-base font-extrabold text-white transition hover:opacity-90 active:scale-[0.98]"
       >
         Share where you&rsquo;d come out
       </button>
       <button
         type="button"
         onClick={copy}
-        className="rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+        className="rounded-full border border-line px-5 py-3 text-sm font-semibold transition hover:border-flame hover:text-flame"
       >
         {copied ? "Copied!" : "Copy link"}
       </button>
@@ -54,7 +54,7 @@ export default function ShareRow({ text, url }: { text: string; url: string }) {
         href={`https://wa.me/?text=${encoded}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+        className="rounded-full border border-line px-5 py-3 text-sm font-semibold transition hover:border-flame hover:text-flame"
       >
         WhatsApp
       </a>
@@ -62,7 +62,7 @@ export default function ShareRow({ text, url }: { text: string; url: string }) {
         href={`https://twitter.com/intent/tweet?text=${encoded}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+        className="rounded-full border border-line px-5 py-3 text-sm font-semibold transition hover:border-flame hover:text-flame"
       >
         X
       </a>

@@ -1,47 +1,46 @@
 @import "tailwindcss";
 
+/*
+ * Warm paper, one hot accent, and a single dark panel where the globes live.
+ * The page stays plain on purpose: the answer is the interesting thing, and
+ * everything around it should get out of the way.
+ */
 @theme {
-  /* Above ground */
-  --color-sky-high: #57bdf7;
-  --color-sky-low: #b9e5ff;
-  --color-sand: #ffdfa6;
-  --color-sand-deep: #f0c274;
+  --color-paper: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-line: #e9e6df;
+  --color-ink: #10161f;
+  --color-muted: #5d6773;
 
-  /* Below ground: the layers you'd pass through */
+  --color-flame: #e2570b;
+  --color-flame-soft: #fff1e6;
+
+  /* The layers you'd pass through, kept for the one place they earn it. */
   --color-crust: #6f4425;
   --color-mantle: #b8431a;
   --color-outer-core: #f07817;
   --color-inner-core: #ffd166;
-
-  /* Ink and paper */
-  --color-ink: #0a1626;
-  --color-ink-soft: #1b2c42;
-  --color-sea: #12405f;
+  --color-deep: #0f1c2e;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
-  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-bob: bob 1.6s ease-in-out infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(-8%); }
-  50% { transform: translateY(8%); }
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-ink);
+  background: var(--color-paper);
 }
 
 body {
   font-family: var(--font-sans);
+  background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -55,30 +54,12 @@ body {
   }
 }
 
-/* The sky above the beach. */
-.bg-above {
-  background:
-    radial-gradient(120% 80% at 50% 0%, #ddf4ff 0%, transparent 60%),
-    linear-gradient(180deg, var(--color-sky-high) 0%, var(--color-sky-low) 52%, var(--color-sand) 100%);
-}
-
-/* Everything below the sand: crust, mantle, core, and out the other side. */
-.bg-below {
-  background:
-    radial-gradient(90% 50% at 50% 45%, rgba(255, 149, 30, 0.20) 0%, transparent 65%),
-    linear-gradient(180deg, #2b1a10 0%, var(--color-ink) 26%, var(--color-ink) 74%, #12213a 100%);
-}
-
-/* The molten column joining one side of the world to the other. */
+/* The one piece of drama: the molten column joining the two globes. */
 .core-column {
   background: linear-gradient(
     180deg,
-    var(--color-crust) 0%,
-    var(--color-mantle) 22%,
-    var(--color-outer-core) 44%,
-    var(--color-inner-core) 50%,
-    var(--color-outer-core) 56%,
-    var(--color-mantle) 78%,
+    var(--color-crust) 0%, var(--color-mantle) 22%, var(--color-outer-core) 44%,
+    var(--color-inner-core) 50%, var(--color-outer-core) 56%, var(--color-mantle) 78%,
     var(--color-crust) 100%
   );
 }
@@ -87,12 +68,8 @@ body {
   .core-column {
     background: linear-gradient(
       90deg,
-      var(--color-crust) 0%,
-      var(--color-mantle) 22%,
-      var(--color-outer-core) 44%,
-      var(--color-inner-core) 50%,
-      var(--color-outer-core) 56%,
-      var(--color-mantle) 78%,
+      var(--color-crust) 0%, var(--color-mantle) 22%, var(--color-outer-core) 44%,
+      var(--color-inner-core) 50%, var(--color-outer-core) 56%, var(--color-mantle) 78%,
       var(--color-crust) 100%
     );
   }

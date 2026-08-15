@@ -21,7 +21,7 @@ export default function MapPreview({ lat, lon, name }: { lat: number; lon: numbe
   const osm = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=8/${lat}/${lon}`
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+    <div className="overflow-hidden rounded-3xl border border-line bg-surface">
       {showMap ? (
         <iframe
           title={`Map of ${name}`}
@@ -34,11 +34,11 @@ export default function MapPreview({ lat, lon, name }: { lat: number; lon: numbe
         <button
           type="button"
           onClick={() => setShowMap(true)}
-          className="flex h-40 w-full flex-col items-center justify-center gap-2 bg-white/5 text-white/80 transition hover:bg-white/10 sm:h-48"
+          className="flex h-36 w-full flex-col items-center justify-center gap-1.5 transition hover:bg-flame-soft sm:h-44"
         >
           <span className="text-3xl">🗺️</span>
           <span className="font-semibold">Show the map</span>
-          <span className="text-sm text-white/50">Have a proper look at where you came up</span>
+          <span className="text-sm text-muted">Have a proper look at where you came up</span>
         </button>
       )}
 
@@ -47,7 +47,7 @@ export default function MapPreview({ lat, lon, name }: { lat: number; lon: numbe
           href={googleMaps}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+          className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-flame hover:text-flame"
         >
           Satellite view ↗
         </a>
@@ -55,7 +55,7 @@ export default function MapPreview({ lat, lon, name }: { lat: number; lon: numbe
           href={streetView}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+          className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-flame hover:text-flame"
         >
           Street View ↗
         </a>
@@ -63,7 +63,7 @@ export default function MapPreview({ lat, lon, name }: { lat: number; lon: numbe
           href={osm}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+          className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-flame hover:text-flame"
         >
           OpenStreetMap ↗
         </a>

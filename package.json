@@ -10,7 +10,8 @@
     "test": "tsx scripts/smoke.ts",
     "data:fetch": "node scripts/fetch-raw.mjs",
     "data:prepare": "node scripts/prepare-data.mjs",
-    "data:stats": "tsx scripts/compute-stats.ts"
+    "data:stats": "tsx scripts/compute-stats.ts",
+    "data:twins": "tsx scripts/compute-twins.ts"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

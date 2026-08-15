@@ -41,7 +41,7 @@ export default function AdSlot({ slot, format = "auto", className = "", label = 
   if (!client) {
     return (
       <div
-        className={`flex min-h-[110px] items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-4 text-center text-xs uppercase tracking-[0.25em] text-white/25 ${className}`}
+        className={`flex min-h-[100px] items-center justify-center rounded-2xl border border-dashed border-line px-4 text-center text-xs uppercase tracking-[0.25em] text-muted/50 ${className}`}
       >
         Ad space — {slot}
       </div>
@@ -50,7 +50,7 @@ export default function AdSlot({ slot, format = "auto", className = "", label = 
 
   return (
     <div className={className}>
-      <p className="mb-1 text-[0.6rem] uppercase tracking-[0.25em] text-white/30">{label}</p>
+      <p className="mb-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted/60">{label}</p>
       <ins
         className="adsbygoogle block"
         style={{ display: "block" }}
