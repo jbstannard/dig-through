@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw Natural Earth downloads — regenerate with `npm run data:fetch`.
+# The processed files in data/ are committed instead.
+scripts/raw/

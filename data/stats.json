@@ -1,0 +1,8 @@
+{
+  "landSharePct": 28.6,
+  "landWithLandAntipodePct": 13.7,
+  "landWithWaterAntipodePct": 86.3,
+  "gridStepDegrees": 0.5,
+  "source": "Natural Earth 1:50m country polygons",
+  "computedAt": "2026-08-15"
+}
